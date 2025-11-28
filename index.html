@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload & Preview</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #preview {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 2px solid black;
+            border-radius: 10px;
+            display: none;
+        }
+
+        input {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Profile Picture Upload & Preview</h2>
+
+    <!-- Image Preview -->
+    <img id="preview" alt="Image Preview">
+
+    <br><br>
+
+    <!-- Upload Button -->
+    <input type="file" id="imageUpload" accept="image/*">
+
+    <script>
+        const imageInput = document.getElementById("imageUpload");
+        const preview = document.getElementById("preview");
+
+        // Load image from localStorage on page load
+        window.onload = function () {
+            const savedImage = localStorage.getItem("profileImage");
+            if (savedImage) {
+                preview.src = savedImage;
+                preview.style.display = "block";
+            }
+        };
+
+        // When user selects a new image
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+
+                    // Save to localStorage
+                    localStorage.setItem("profileImage", e.target.result);
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
